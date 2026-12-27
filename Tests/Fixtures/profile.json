@@ -1,0 +1,83 @@
+{
+  "namespace": "Weaviate",
+  "module": "Weaviate",
+  "operations": {
+    "POST /aggregate/{collection}": "run",
+    "POST /backups/{backend}": "create",
+    "POST /export/{backend}": "create",
+    "DELETE /backups/{backend}/{id}": "cancel",
+    "DELETE /backups/{backend}/{id}/restore": "cancel",
+    "DELETE /export/{backend}/{id}": "cancel",
+    "POST /namespaces/{namespace_id}": "create",
+    "PUT /namespaces/{namespace_id}": "update",
+    "POST /users/db/{user_id}": "create",
+    "PUT /users/db/{user_id}/expiration": "set",
+    "POST /objects/{className}/{id}/references/{propertyName}": "add",
+    "POST /objects/{id}/references/{propertyName}": "add",
+    "PUT /schema/{className}": "update",
+    "PUT /schema/{className}/shards/{shardName}": "update",
+    "PUT /schema/{className}/tenants": "update",
+    "PUT /schema/{className}/properties/{propertyName}/index/{indexName}": "upsert",
+    "GET /aliases": "list",
+    "GET /objects": "list",
+    "GET /replication/replicate/list": "get"
+  },
+  "steps": {
+    "/users/db/{user_id}": "user",
+    "/schema/{className}/properties/{propertyName}": "property",
+    "/schema/{className}/properties/{propertyName}/index/{indexName}": "index",
+    "/schema/{className}/shards/{shardName}": "shard",
+    "/schema/{className}/tenants/{tenantName}": "tenant",
+    "/schema/{className}/vectors/{vectorIndexName}": "vectorIndex",
+    "/aliases/{aliasName}": "alias",
+    "/namespaces/{namespace_id}": "namespace",
+    "/objects/{id}/references/{propertyName}": "reference",
+    "/objects/{className}/{id}/references/{propertyName}": "reference",
+    "/authz/groups/{groupType}": "groupsOfType"
+  },
+  "corrections": {
+    "paths": {
+      "/mcp": {
+        "post": {
+          "parameters": [
+            {
+              "in": "body",
+              "name": "body",
+              "required": true,
+              "schema": {
+                "type": "object"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "A JSON-RPC response.",
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "definitions": {
+      "UserApiKey": {
+        "properties": {
+          "apikey": {
+            "x-sensitive": true
+          }
+        }
+      },
+      "DBUserCredential": {
+        "properties": {
+          "secureHash": {
+            "x-sensitive": true
+          }
+        }
+      }
+    }
+  },
+  "streams": {
+    "POST /mcp": false
+  }
+}
