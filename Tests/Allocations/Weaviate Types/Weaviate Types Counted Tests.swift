@@ -14,7 +14,6 @@
             }
         }
 
-
         @Test
         func `Reply to an applied scaling plan`() {
             let id = Coder::Coder.Text<IETF.RFC.`9562`.UUID>(text: "14c1560e-2749-4522-bb62-d1458451830a")
