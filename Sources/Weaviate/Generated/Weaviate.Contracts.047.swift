@@ -84,7 +84,7 @@ extension WeaviateContracts.API.Schema {
 }
 
 extension WeaviateContracts.API.Schema.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var consistency: Bool?
 
         public init(consistency: Bool? = nil) {
@@ -152,7 +152,7 @@ extension WeaviateContracts.API.Schema.Request {
 }
 
 extension WeaviateContracts.API.Schema.Request {
-    public struct GetClassNameHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetClassNameHeaders: Hashable, HTTP.Header.Record {
         public var consistency: Bool?
 
         public init(consistency: Bool? = nil) {

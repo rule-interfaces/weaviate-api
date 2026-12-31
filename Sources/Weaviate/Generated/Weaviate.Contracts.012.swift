@@ -58,7 +58,7 @@ extension WeaviateContracts.API.Replication.Rebalance {
 }
 
 extension WeaviateContracts.API.Replication.Rebalance.Request {
-    public struct GetHeaders: Hashable, Sendable, HTTP.Header.Record {
+    public struct GetHeaders: Hashable, HTTP.Header.Record {
         public var consistency: Bool?
 
         public init(consistency: Bool? = nil) {
