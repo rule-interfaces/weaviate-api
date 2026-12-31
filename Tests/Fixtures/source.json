@@ -1,0 +1,11 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/weaviate/weaviate/main/openapi-specs/schema.json",
+    "file": "Tests/Fixtures/schema.json"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/weaviate/weaviate/main/LICENSE-BSD",
+    "file": "Tests/Fixtures/LICENSE",
+    "unchanged": true
+  }
+]
