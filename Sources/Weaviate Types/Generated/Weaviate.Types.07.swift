@@ -19,6 +19,16 @@ extension Weaviate {
         public var collections: [String]?
         public var nodes: [Weaviate.ReplicationRebalancePlan.Nodes]?
         public var baseline: [Weaviate.ReplicationRebalancePlan.Baseline]?
+        public var goal: [Weaviate.ReplicationRebalancePlan.Goal]?
+        public var moves: [Weaviate.ReplicationRebalancePlan.Moves]?
+        @Named("moveCount")
+        public var moveCount: Int64?
+        @Named("estimatedBytes")
+        public var estimatedBytes: Int64?
+        @Named("planHash")
+        public var planHash: String?
+        @Named("approveBeforeUnixMs")
+        public var approveBeforeUnixMs: Int64?
         public var drafting: [Weaviate.ReplicationRebalancePlan.Drafting]?
 
         public init(
@@ -32,6 +42,12 @@ extension Weaviate {
             collections: [String]? = nil,
             nodes: [Weaviate.ReplicationRebalancePlan.Nodes]? = nil,
             baseline: [Weaviate.ReplicationRebalancePlan.Baseline]? = nil,
+            goal: [Weaviate.ReplicationRebalancePlan.Goal]? = nil,
+            moves: [Weaviate.ReplicationRebalancePlan.Moves]? = nil,
+            moveCount: Int64? = nil,
+            estimatedBytes: Int64? = nil,
+            planHash: String? = nil,
+            approveBeforeUnixMs: Int64? = nil,
             drafting: [Weaviate.ReplicationRebalancePlan.Drafting]? = nil
         ) {
             self.id = id
@@ -44,6 +60,12 @@ extension Weaviate {
             self.collections = collections
             self.nodes = nodes
             self.baseline = baseline
+            self.goal = goal
+            self.moves = moves
+            self.moveCount = moveCount
+            self.estimatedBytes = estimatedBytes
+            self.planHash = planHash
+            self.approveBeforeUnixMs = approveBeforeUnixMs
             self.drafting = drafting
         }
     }
@@ -55,6 +77,7 @@ extension Weaviate.ReplicationRebalancePlan.State {
             switch rawValue {
             case "PLANNING": .planning
             case "PROPOSED": .proposed
+            case "EXPIRED": .expired
             case "NOT_NEEDED": .notNeeded
             case "NO_ACCEPTABLE_PLAN": .noAcceptablePlan
             case "PLANNING_FAILED": .planningFailed
@@ -73,6 +96,7 @@ extension Weaviate.ReplicationRebalancePlan.State {
         switch self {
         case .planning: "PLANNING"
         case .proposed: "PROPOSED"
+        case .expired: "EXPIRED"
         case .notNeeded: "NOT_NEEDED"
         case .noAcceptablePlan: "NO_ACCEPTABLE_PLAN"
         case .planningFailed: "PLANNING_FAILED"
@@ -122,6 +146,7 @@ extension Weaviate.ReplicationRebalancePlan {
     public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
         case planning
         case proposed
+        case expired
         case notNeeded
         case noAcceptablePlan
         case planningFailed
@@ -183,6 +208,47 @@ extension Weaviate.ReplicationRebalancePlan {
             self.node = node
             self.diskUtilisation = diskUtilisation
             self.replicaCount = replicaCount
+        }
+    }
+}
+
+extension Weaviate.ReplicationRebalancePlan {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Goal: Hashable, Sendable, JSON.Coded {
+        public var node: String?
+        @Named("diskUtilisation")
+        public var diskUtilisation: Double?
+        @Named("replicaCount")
+        public var replicaCount: Int64?
+
+        public init(node: String? = nil, diskUtilisation: Double? = nil, replicaCount: Int64? = nil) {
+            self.node = node
+            self.diskUtilisation = diskUtilisation
+            self.replicaCount = replicaCount
+        }
+    }
+}
+
+extension Weaviate.ReplicationRebalancePlan {
+    @Coded(keys: .snake, nulls: .omitted)
+    public struct Moves: Hashable, Sendable, JSON.Coded {
+        public var id: String?
+        public var collection: String?
+        public var shard: String?
+        @Named("sourceNode")
+        public var sourceNode: String?
+        @Named("targetNode")
+        public var targetNode: String?
+        @Named("estimatedBytes")
+        public var estimatedBytes: Int64?
+
+        public init(id: String? = nil, collection: String? = nil, shard: String? = nil, sourceNode: String? = nil, targetNode: String? = nil, estimatedBytes: Int64? = nil) {
+            self.id = id
+            self.collection = collection
+            self.shard = shard
+            self.sourceNode = sourceNode
+            self.targetNode = targetNode
+            self.estimatedBytes = estimatedBytes
         }
     }
 }

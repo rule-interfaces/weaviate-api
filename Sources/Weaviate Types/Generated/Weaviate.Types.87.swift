@@ -1,15 +1,17 @@
+import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct GeoCoordinates: Hashable, Sendable, JSON.Coded {
-        public var latitude: Double?
-        public var longitude: Double?
+    public struct ReplicationReplicateDetailsReplicaStatusError: Hashable, Sendable, JSON.Coded {
+        @Named("whenErroredUnixMs")
+        public var whenErroredUnixMs: Int64?
+        public var message: String?
 
-        public init(latitude: Double? = nil, longitude: Double? = nil) {
-            self.latitude = latitude
-            self.longitude = longitude
+        public init(whenErroredUnixMs: Int64? = nil, message: String? = nil) {
+            self.whenErroredUnixMs = whenErroredUnixMs
+            self.message = message
         }
     }
 }

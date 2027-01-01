@@ -205,9 +205,13 @@ extension Weaviate.Permission {
     @Coded(keys: .snake, nulls: .omitted)
     public struct Backups: Hashable, Sendable, JSON.Coded {
         public var collection: String?
+        public var user: String?
+        public var role: String?
 
-        public init(collection: String? = nil) {
+        public init(collection: String? = nil, user: String? = nil, role: String? = nil) {
             self.collection = collection
+            self.user = user
+            self.role = role
         }
     }
 }

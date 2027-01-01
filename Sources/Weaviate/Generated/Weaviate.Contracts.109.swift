@@ -12,16 +12,27 @@ extension Weaviate.Path.Batch {
 
 extension Weaviate.Path.Batch.Objects {
     public func create(
-        _ query: WeaviateContracts.API.Batch.Objects.Request.CreateQuery,
-        _ request: WeaviateContracts.API.Batch.Objects.Request.Create
+        consistencyLevel: String? = nil,
+        fields: [WeaviateContracts.API.Batch.Objects.Request.Create.Fields]? = nil,
+        objects: [Weaviate.Object]? = nil
     ) async throws(Weaviate.Failure) -> [Weaviate.ObjectsGetResponse] {
-        try await self.contract.batch.objects.create(query, request)
+        try await self.contract.batch.objects.create(
+            WeaviateContracts.API.Batch.Objects.Request.CreateQuery(consistencyLevel: consistencyLevel),
+            WeaviateContracts.API.Batch.Objects.Request.Create(fields: fields, objects: objects)
+        )
     }
 
     public func delete(
-        _ query: WeaviateContracts.API.Batch.Objects.Request.DeleteQuery,
-        _ request: WeaviateContracts.API.Batch.Objects.Request.Delete
+        consistencyLevel: String? = nil,
+        tenant: String? = nil,
+        match: WeaviateContracts.API.Batch.Objects.Request.Delete.Match? = nil,
+        output: String? = nil,
+        deletionTimeUnixMilli: Int64? = nil,
+        dryRun: Bool? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.BatchDeleteResponse {
-        try await self.contract.batch.objects.delete(query, request)
+        try await self.contract.batch.objects.delete(
+            WeaviateContracts.API.Batch.Objects.Request.DeleteQuery(consistencyLevel: consistencyLevel, tenant: tenant),
+            WeaviateContracts.API.Batch.Objects.Request.Delete(match: match, output: output, deletionTimeUnixMilli: deletionTimeUnixMilli, dryRun: dryRun)
+        )
     }
 }

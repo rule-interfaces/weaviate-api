@@ -1,5 +1,6 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
+    import Form
     import Testing
     import Weaviate
 
@@ -147,6 +148,20 @@
             Self.record("WeaviateContracts.API.Search.NearText.route", expected: 3) { Benchmark.consume(WeaviateContracts.API.Search.NearText.route) }
             Self.record("WeaviateContracts.API.Search.NearVector.route", expected: 3) { Benchmark.consume(WeaviateContracts.API.Search.NearVector.route) }
             Self.record("WeaviateContracts.API.Get.route", expected: 2) { Benchmark.consume(WeaviateContracts.API.Get.route) }
+            Self.record("Weaviate.Joined.Fields.shape", expected: 2) { Benchmark.consume(Weaviate.Joined<Swift.Int64>.fields.shape) }
+            do {
+                var trail = Form.Shape.Trail()
+                Self.record("Weaviate.Joined.Fields.shape(in:)", expected: 2) { Benchmark.consume(Weaviate.Joined<Swift.Int64>.fields.shape(in: &trail)) }
+            }
+            do {
+                var node = Form.Node.value("1,2")
+                Self.record("Weaviate.Joined.Fields.parse(_:)", expected: 3) { do { Benchmark.consume(try Weaviate.Joined<Swift.Int64>.fields.parse(&node)) } catch {} }
+            }
+            do {
+                var node = Form.Node.empty
+                let joined: Weaviate.Joined<Swift.Int64> = [1, 2]
+                Self.record("Weaviate.Joined.Fields.serialize(_:into:)", expected: 0) { do { Benchmark.consume(try Weaviate.Joined<Swift.Int64>.fields.serialize(joined, into: &node)) } catch {} }
+            }
         }
     }
 #endif

@@ -28,9 +28,9 @@ extension Weaviate.ReplicationScalePlan {
         @Named("removeNodes")
         public var removeNodes: [String]?
         @Named("addNodes")
-        public var addNodes: [String: String]?
+        public var addNodes: [String: String?]?
 
-        public init(removeNodes: [String]? = nil, addNodes: [String: String]? = nil) {
+        public init(removeNodes: [String]? = nil, addNodes: [String: String?]? = nil) {
             self.removeNodes = removeNodes
             self.addNodes = addNodes
         }

@@ -114,6 +114,10 @@ extension WeaviateContracts.API.Search.Request {
         @Named("objectsPerGroup")
         public var objectsPerGroup: Int64?
         public var rerank: Weaviate.SearchRerank?
+        @Named("vectorIndexParams")
+        public var vectorIndexParams: Weaviate.SearchVectorIndexParams?
+        @Named("targetVectorIndexParams")
+        public var targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]?
         @Named("queryProperties")
         public var queryProperties: [String]?
 
@@ -134,6 +138,8 @@ extension WeaviateContracts.API.Search.Request {
             numberOfGroups: Int64? = nil,
             objectsPerGroup: Int64? = nil,
             rerank: Weaviate.SearchRerank? = nil,
+            vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+            targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
             queryProperties: [String]? = nil
         ) {
             self.query = query
@@ -152,6 +158,8 @@ extension WeaviateContracts.API.Search.Request {
             self.numberOfGroups = numberOfGroups
             self.objectsPerGroup = objectsPerGroup
             self.rerank = rerank
+            self.vectorIndexParams = vectorIndexParams
+            self.targetVectorIndexParams = targetVectorIndexParams
             self.queryProperties = queryProperties
         }
     }
@@ -186,6 +194,10 @@ extension WeaviateContracts.API.Search.Request {
         @Named("objectsPerGroup")
         public var objectsPerGroup: Int64?
         public var rerank: Weaviate.SearchRerank?
+        @Named("vectorIndexParams")
+        public var vectorIndexParams: Weaviate.SearchVectorIndexParams?
+        @Named("targetVectorIndexParams")
+        public var targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]?
         public var alpha: Double?
         @Named("fusionType")
         public var fusionType: WeaviateContracts.API.Search.Request.Hybrid.FusionType?
@@ -195,6 +207,10 @@ extension WeaviateContracts.API.Search.Request {
         public var queryProperties: [String]?
         @Named("targetVector")
         public var targetVector: String?
+        @Named("targetVectors")
+        public var targetVectors: [String]?
+        @Named("targetCombination")
+        public var targetCombination: Weaviate.SearchTargetCombination?
         public var vector: JSON?
 
         public init(
@@ -214,11 +230,15 @@ extension WeaviateContracts.API.Search.Request {
             numberOfGroups: Int64? = nil,
             objectsPerGroup: Int64? = nil,
             rerank: Weaviate.SearchRerank? = nil,
+            vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+            targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
             alpha: Double? = nil,
             fusionType: WeaviateContracts.API.Search.Request.Hybrid.FusionType? = nil,
             maxVectorDistance: Double? = nil,
             queryProperties: [String]? = nil,
             targetVector: String? = nil,
+            targetVectors: [String]? = nil,
+            targetCombination: Weaviate.SearchTargetCombination? = nil,
             vector: JSON? = nil
         ) {
             self.query = query
@@ -237,11 +257,15 @@ extension WeaviateContracts.API.Search.Request {
             self.numberOfGroups = numberOfGroups
             self.objectsPerGroup = objectsPerGroup
             self.rerank = rerank
+            self.vectorIndexParams = vectorIndexParams
+            self.targetVectorIndexParams = targetVectorIndexParams
             self.alpha = alpha
             self.fusionType = fusionType
             self.maxVectorDistance = maxVectorDistance
             self.queryProperties = queryProperties
             self.targetVector = targetVector
+            self.targetVectors = targetVectors
+            self.targetCombination = targetCombination
             self.vector = vector
         }
     }
@@ -276,10 +300,18 @@ extension WeaviateContracts.API.Search.Request {
         @Named("objectsPerGroup")
         public var objectsPerGroup: Int64?
         public var rerank: Weaviate.SearchRerank?
+        @Named("vectorIndexParams")
+        public var vectorIndexParams: Weaviate.SearchVectorIndexParams?
+        @Named("targetVectorIndexParams")
+        public var targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]?
         public var certainty: Double?
         public var distance: Double?
         @Named("targetVector")
         public var targetVector: String?
+        @Named("targetVectors")
+        public var targetVectors: [String]?
+        @Named("targetCombination")
+        public var targetCombination: Weaviate.SearchTargetCombination?
 
         public init(
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>,
@@ -298,9 +330,13 @@ extension WeaviateContracts.API.Search.Request {
             numberOfGroups: Int64? = nil,
             objectsPerGroup: Int64? = nil,
             rerank: Weaviate.SearchRerank? = nil,
+            vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+            targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
             certainty: Double? = nil,
             distance: Double? = nil,
-            targetVector: String? = nil
+            targetVector: String? = nil,
+            targetVectors: [String]? = nil,
+            targetCombination: Weaviate.SearchTargetCombination? = nil
         ) {
             self.id = id
             self.`where` = `where`
@@ -318,9 +354,13 @@ extension WeaviateContracts.API.Search.Request {
             self.numberOfGroups = numberOfGroups
             self.objectsPerGroup = objectsPerGroup
             self.rerank = rerank
+            self.vectorIndexParams = vectorIndexParams
+            self.targetVectorIndexParams = targetVectorIndexParams
             self.certainty = certainty
             self.distance = distance
             self.targetVector = targetVector
+            self.targetVectors = targetVectors
+            self.targetCombination = targetCombination
         }
     }
 }
@@ -354,10 +394,18 @@ extension WeaviateContracts.API.Search.Request {
         @Named("objectsPerGroup")
         public var objectsPerGroup: Int64?
         public var rerank: Weaviate.SearchRerank?
+        @Named("vectorIndexParams")
+        public var vectorIndexParams: Weaviate.SearchVectorIndexParams?
+        @Named("targetVectorIndexParams")
+        public var targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]?
         public var certainty: Double?
         public var distance: Double?
         @Named("targetVector")
         public var targetVector: String?
+        @Named("targetVectors")
+        public var targetVectors: [String]?
+        @Named("targetCombination")
+        public var targetCombination: Weaviate.SearchTargetCombination?
 
         public init(
             query: [String],
@@ -376,9 +424,13 @@ extension WeaviateContracts.API.Search.Request {
             numberOfGroups: Int64? = nil,
             objectsPerGroup: Int64? = nil,
             rerank: Weaviate.SearchRerank? = nil,
+            vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+            targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
             certainty: Double? = nil,
             distance: Double? = nil,
-            targetVector: String? = nil
+            targetVector: String? = nil,
+            targetVectors: [String]? = nil,
+            targetCombination: Weaviate.SearchTargetCombination? = nil
         ) {
             self.query = query
             self.`where` = `where`
@@ -396,9 +448,13 @@ extension WeaviateContracts.API.Search.Request {
             self.numberOfGroups = numberOfGroups
             self.objectsPerGroup = objectsPerGroup
             self.rerank = rerank
+            self.vectorIndexParams = vectorIndexParams
+            self.targetVectorIndexParams = targetVectorIndexParams
             self.certainty = certainty
             self.distance = distance
             self.targetVector = targetVector
+            self.targetVectors = targetVectors
+            self.targetCombination = targetCombination
         }
     }
 }
@@ -406,7 +462,6 @@ extension WeaviateContracts.API.Search.Request {
 extension WeaviateContracts.API.Search.Request {
     @Coded(keys: .snake, nulls: .omitted)
     public struct NearVector: Hashable, Sendable, JSON.Coded {
-        public var vector: JSON
         public var `where`: Weaviate.WhereFilter?
         public var limit: Int64?
         public var offset: Int64?
@@ -432,13 +487,23 @@ extension WeaviateContracts.API.Search.Request {
         @Named("objectsPerGroup")
         public var objectsPerGroup: Int64?
         public var rerank: Weaviate.SearchRerank?
+        @Named("vectorIndexParams")
+        public var vectorIndexParams: Weaviate.SearchVectorIndexParams?
+        @Named("targetVectorIndexParams")
+        public var targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]?
+        public var vector: JSON?
+        @Named("vectorPerTarget")
+        public var vectorPerTarget: [String: JSON]?
         public var certainty: Double?
         public var distance: Double?
         @Named("targetVector")
         public var targetVector: String?
+        @Named("targetVectors")
+        public var targetVectors: [String]?
+        @Named("targetCombination")
+        public var targetCombination: Weaviate.SearchTargetCombination?
 
         public init(
-            vector: JSON,
             where: Weaviate.WhereFilter? = nil,
             limit: Int64? = nil,
             offset: Int64? = nil,
@@ -454,11 +519,16 @@ extension WeaviateContracts.API.Search.Request {
             numberOfGroups: Int64? = nil,
             objectsPerGroup: Int64? = nil,
             rerank: Weaviate.SearchRerank? = nil,
+            vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+            targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
+            vector: JSON? = nil,
+            vectorPerTarget: [String: JSON]? = nil,
             certainty: Double? = nil,
             distance: Double? = nil,
-            targetVector: String? = nil
+            targetVector: String? = nil,
+            targetVectors: [String]? = nil,
+            targetCombination: Weaviate.SearchTargetCombination? = nil
         ) {
-            self.vector = vector
             self.`where` = `where`
             self.limit = limit
             self.offset = offset
@@ -474,9 +544,15 @@ extension WeaviateContracts.API.Search.Request {
             self.numberOfGroups = numberOfGroups
             self.objectsPerGroup = objectsPerGroup
             self.rerank = rerank
+            self.vectorIndexParams = vectorIndexParams
+            self.targetVectorIndexParams = targetVectorIndexParams
+            self.vector = vector
+            self.vectorPerTarget = vectorPerTarget
             self.certainty = certainty
             self.distance = distance
             self.targetVector = targetVector
+            self.targetVectors = targetVectors
+            self.targetCombination = targetCombination
         }
     }
 }

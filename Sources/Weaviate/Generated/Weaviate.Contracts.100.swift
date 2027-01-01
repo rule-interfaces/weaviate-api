@@ -1,3 +1,6 @@
+public import Coder
+public import IETF_RFC_9562
+public import JSON
 public import Weaviate_Types
 
 extension Weaviate.Path {
@@ -26,7 +29,33 @@ extension Weaviate.Path.Objects {
         )
     }
 
-    public func create(_ query: WeaviateContracts.API.Objects.Request.CreateQuery, _ request: WeaviateContracts.API.Objects.Request.Create) async throws(Weaviate.Failure) -> Weaviate.Object {
-        try await self.contract.objects.create(query, request)
+    public func create(
+        consistencyLevel: String? = nil,
+        class: String? = nil,
+        vectorWeights: JSON? = nil,
+        properties: JSON? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        creationTimeUnix: Int64? = nil,
+        lastUpdateTimeUnix: Int64? = nil,
+        vector: [Double]? = nil,
+        vectors: [String: JSON]? = nil,
+        tenant: String? = nil,
+        additional: [String: JSON]? = nil
+    ) async throws(Weaviate.Failure) -> Weaviate.Object {
+        try await self.contract.objects.create(
+            WeaviateContracts.API.Objects.Request.CreateQuery(consistencyLevel: consistencyLevel),
+            WeaviateContracts.API.Objects.Request.Create(
+                class: `class`,
+                vectorWeights: vectorWeights,
+                properties: properties,
+                id: id,
+                creationTimeUnix: creationTimeUnix,
+                lastUpdateTimeUnix: lastUpdateTimeUnix,
+                vector: vector,
+                vectors: vectors,
+                tenant: tenant,
+                additional: additional
+            )
+        )
     }
 }

@@ -1,60 +1,49 @@
+public import Coder
 import Coder_Macros
+public import IETF_RFC_3339
 public import JSON
+import JSON_IETF_RFC_3339
 public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReplicationAsyncConfig: Hashable, Sendable, JSON.Coded {
-        @Named("hashtreeHeight")
-        public var hashtreeHeight: Int64?
-        public var frequency: Int64?
-        @Named("frequencyWhilePropagating")
-        public var frequencyWhilePropagating: Int64?
-        @Named("loggingFrequency")
-        public var loggingFrequency: Int64?
-        @Named("diffBatchSize")
-        public var diffBatchSize: Int64?
-        @Named("diffPerNodeTimeout")
-        public var diffPerNodeTimeout: Int64?
-        @Named("prePropagationTimeout")
-        public var prePropagationTimeout: Int64?
-        @Named("propagationTimeout")
-        public var propagationTimeout: Int64?
-        @Named("propagationLimit")
-        public var propagationLimit: Int64?
-        @Named("propagationDelay")
-        public var propagationDelay: Int64?
-        @Named("propagationConcurrency")
-        public var propagationConcurrency: Int64?
-        @Named("propagationBatchSize")
-        public var propagationBatchSize: Int64?
+    public struct MetaLicense: Hashable, Sendable, JSON.Coded {
+        public var edition: String?
+        @Named("documentationHref")
+        public var documentationHref: String?
+        public var status: String?
+        @Named("licenseId")
+        public var licenseId: String?
+        @Named("expiresAt")
+        public var expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("lastCheckedAt")
+        public var lastCheckedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        @Named("gracePeriodEndsAt")
+        public var gracePeriodEndsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>?
+        public var enforcing: Bool?
+        @Named("clusterMismatch")
+        public var clusterMismatch: Bool?
 
         public init(
-            hashtreeHeight: Int64? = nil,
-            frequency: Int64? = nil,
-            frequencyWhilePropagating: Int64? = nil,
-            loggingFrequency: Int64? = nil,
-            diffBatchSize: Int64? = nil,
-            diffPerNodeTimeout: Int64? = nil,
-            prePropagationTimeout: Int64? = nil,
-            propagationTimeout: Int64? = nil,
-            propagationLimit: Int64? = nil,
-            propagationDelay: Int64? = nil,
-            propagationConcurrency: Int64? = nil,
-            propagationBatchSize: Int64? = nil
+            edition: String? = nil,
+            documentationHref: String? = nil,
+            status: String? = nil,
+            licenseId: String? = nil,
+            expiresAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            lastCheckedAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            gracePeriodEndsAt: Coder::Coder.Text<IETF.RFC.`3339`.DateTime>? = nil,
+            enforcing: Bool? = nil,
+            clusterMismatch: Bool? = nil
         ) {
-            self.hashtreeHeight = hashtreeHeight
-            self.frequency = frequency
-            self.frequencyWhilePropagating = frequencyWhilePropagating
-            self.loggingFrequency = loggingFrequency
-            self.diffBatchSize = diffBatchSize
-            self.diffPerNodeTimeout = diffPerNodeTimeout
-            self.prePropagationTimeout = prePropagationTimeout
-            self.propagationTimeout = propagationTimeout
-            self.propagationLimit = propagationLimit
-            self.propagationDelay = propagationDelay
-            self.propagationConcurrency = propagationConcurrency
-            self.propagationBatchSize = propagationBatchSize
+            self.edition = edition
+            self.documentationHref = documentationHref
+            self.status = status
+            self.licenseId = licenseId
+            self.expiresAt = expiresAt
+            self.lastCheckedAt = lastCheckedAt
+            self.gracePeriodEndsAt = gracePeriodEndsAt
+            self.enforcing = enforcing
+            self.clusterMismatch = clusterMismatch
         }
     }
 }

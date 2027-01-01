@@ -4,28 +4,31 @@ public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct UserImportResult: Hashable, Sendable, JSON.Coded {
-        @Named("userId")
-        public var userId: String
-        public var status: Weaviate.UserImportResult.Status
-        public var error: String?
+    public struct ReplicationReplicateDetailsReplicaStatus: Hashable, Sendable, JSON.Coded {
+        public var state: Weaviate.ReplicationReplicateDetailsReplicaStatus.State?
+        @Named("whenStartedUnixMs")
+        public var whenStartedUnixMs: Int64?
+        public var errors: [Weaviate.ReplicationReplicateDetailsReplicaStatusError]?
 
-        public init(userId: String, status: Weaviate.UserImportResult.Status, error: String? = nil) {
-            self.userId = userId
-            self.status = status
-            self.error = error
+        public init(state: Weaviate.ReplicationReplicateDetailsReplicaStatus.State? = nil, whenStartedUnixMs: Int64? = nil, errors: [Weaviate.ReplicationReplicateDetailsReplicaStatusError]? = nil) {
+            self.state = state
+            self.whenStartedUnixMs = whenStartedUnixMs
+            self.errors = errors
         }
     }
 }
 
-extension Weaviate.UserImportResult.Status {
+extension Weaviate.ReplicationReplicateDetailsReplicaStatus.State {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "created": .created
-            case "reconciled": .reconciled
-            case "skipped_exists": .skippedExists
-            case "error": .error
+            case "REGISTERED": .registered
+            case "HYDRATING": .hydrating
+            case "FINALIZING": .finalizing
+            case "INTEGRATING": .integrating
+            case "DEHYDRATING": .dehydrating
+            case "READY": .ready
+            case "CANCELLED": .cancelled
             default: .other(rawValue)
             }
     }
@@ -34,21 +37,27 @@ extension Weaviate.UserImportResult.Status {
 
     public var description: String {
         switch self {
-        case .created: "created"
-        case .reconciled: "reconciled"
-        case .skippedExists: "skipped_exists"
-        case .error: "error"
+        case .registered: "REGISTERED"
+        case .hydrating: "HYDRATING"
+        case .finalizing: "FINALIZING"
+        case .integrating: "INTEGRATING"
+        case .dehydrating: "DEHYDRATING"
+        case .ready: "READY"
+        case .cancelled: "CANCELLED"
         case .other(let value): value
         }
     }
 }
 
-extension Weaviate.UserImportResult {
-    public enum Status: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case created
-        case reconciled
-        case skippedExists
-        case error
+extension Weaviate.ReplicationReplicateDetailsReplicaStatus {
+    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case registered
+        case hydrating
+        case finalizing
+        case integrating
+        case dehydrating
+        case ready
+        case cancelled
         case other(String)
     }
 }

@@ -1,5 +1,6 @@
 public import Coder
 public import IETF_RFC_9562
+public import JSON
 public import Weaviate_Types
 
 extension Weaviate.Path.Objects {
@@ -24,14 +25,67 @@ extension Weaviate.Path.Objects.ItemStep {
     }
 
     public func replace(
-        _ query: WeaviateContracts.API.Objects.Request.ReplaceClassNameQuery,
-        _ request: WeaviateContracts.API.Objects.Request.ReplaceClassName
+        consistencyLevel: String? = nil,
+        class: String? = nil,
+        vectorWeights: JSON? = nil,
+        properties: JSON? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        creationTimeUnix: Int64? = nil,
+        lastUpdateTimeUnix: Int64? = nil,
+        vector: [Double]? = nil,
+        vectors: [String: JSON]? = nil,
+        tenant: String? = nil,
+        additional: [String: JSON]? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.Object {
-        try await self.contract.objects.replace(className: self.className, id: self.id, query, request)
+        try await self.contract.objects.replace(
+            className: self.className,
+            id: self.id,
+            WeaviateContracts.API.Objects.Request.ReplaceClassNameQuery(consistencyLevel: consistencyLevel),
+            WeaviateContracts.API.Objects.Request.ReplaceClassName(
+                class: `class`,
+                vectorWeights: vectorWeights,
+                properties: properties,
+                id: id,
+                creationTimeUnix: creationTimeUnix,
+                lastUpdateTimeUnix: lastUpdateTimeUnix,
+                vector: vector,
+                vectors: vectors,
+                tenant: tenant,
+                additional: additional
+            )
+        )
     }
 
-    public func update(_ query: WeaviateContracts.API.Objects.Request.UpdateClassNameQuery, _ request: WeaviateContracts.API.Objects.Request.UpdateClassName) async throws(Weaviate.Failure) {
-        try await self.contract.objects.update(className: self.className, id: self.id, query, request)
+    public func update(
+        consistencyLevel: String? = nil,
+        class: String? = nil,
+        vectorWeights: JSON? = nil,
+        properties: JSON? = nil,
+        id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
+        creationTimeUnix: Int64? = nil,
+        lastUpdateTimeUnix: Int64? = nil,
+        vector: [Double]? = nil,
+        vectors: [String: JSON]? = nil,
+        tenant: String? = nil,
+        additional: [String: JSON]? = nil
+    ) async throws(Weaviate.Failure) {
+        try await self.contract.objects.update(
+            className: self.className,
+            id: self.id,
+            WeaviateContracts.API.Objects.Request.UpdateClassNameQuery(consistencyLevel: consistencyLevel),
+            WeaviateContracts.API.Objects.Request.UpdateClassName(
+                class: `class`,
+                vectorWeights: vectorWeights,
+                properties: properties,
+                id: id,
+                creationTimeUnix: creationTimeUnix,
+                lastUpdateTimeUnix: lastUpdateTimeUnix,
+                vector: vector,
+                vectors: vectors,
+                tenant: tenant,
+                additional: additional
+            )
+        )
     }
 
     public func delete(consistencyLevel: String? = nil, tenant: String? = nil) async throws(Weaviate.Failure) {

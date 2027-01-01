@@ -1,21 +1,19 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct AsyncReplicationStatus: Hashable, Sendable, JSON.Coded {
-        @Named("objectsPropagated")
-        public var objectsPropagated: Double?
-        @Named("startDiffTimeUnixMillis")
-        public var startDiffTimeUnixMillis: Double?
-        @Named("targetNode")
-        public var targetNode: String?
+    public struct SearchResultReference: Hashable, Sendable, JSON.Coded {
+        public var properties: [String: JSON]
+        public var collection: String?
+        public var references: [String: [Weaviate.SearchResultReference]]?
+        public var metadata: Weaviate.SearchResultReferenceMetadata?
 
-        public init(objectsPropagated: Double? = nil, startDiffTimeUnixMillis: Double? = nil, targetNode: String? = nil) {
-            self.objectsPropagated = objectsPropagated
-            self.startDiffTimeUnixMillis = startDiffTimeUnixMillis
-            self.targetNode = targetNode
+        public init(properties: [String: JSON], collection: String? = nil, references: [String: [Weaviate.SearchResultReference]]? = nil, metadata: Weaviate.SearchResultReferenceMetadata? = nil) {
+            self.properties = properties
+            self.collection = collection
+            self.references = references
+            self.metadata = metadata
         }
     }
 }

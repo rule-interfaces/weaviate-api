@@ -12,5 +12,6 @@ extension Weaviate.Path.Authz.Roles.Item {
 }
 
 extension Weaviate.Path.Authz.Roles.Item.Users {
+    @available(*, deprecated, message: "The description marks this call as deprecated.")
     public func list() async throws(Weaviate.Failure) -> [String] { try await self.contract.authz.roles.users.list(id: self.id) }
 }

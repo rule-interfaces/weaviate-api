@@ -1,27 +1,15 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct SearchResultMetadata: Hashable, Sendable, JSON.Coded {
-        public var distance: Double?
-        public var certainty: Double?
-        public var score: Double?
-        @Named("explainScore")
-        public var explainScore: String?
-        @Named("creationTime")
-        public var creationTime: Int64?
-        @Named("lastUpdateTime")
-        public var lastUpdateTime: Int64?
+    public struct AggregateGroupedBy: Hashable, Sendable, JSON.Coded {
+        public var path: [String]
+        public var value: JSON
 
-        public init(distance: Double? = nil, certainty: Double? = nil, score: Double? = nil, explainScore: String? = nil, creationTime: Int64? = nil, lastUpdateTime: Int64? = nil) {
-            self.distance = distance
-            self.certainty = certainty
-            self.score = score
-            self.explainScore = explainScore
-            self.creationTime = creationTime
-            self.lastUpdateTime = lastUpdateTime
+        public init(path: [String], value: JSON) {
+            self.path = path
+            self.value = value
         }
     }
 }

@@ -1,34 +1,28 @@
-import Coder_Macros
 public import JSON
 public import JSON_Macros
 
 extension Weaviate {
     @Coded(keys: .snake, nulls: .omitted)
-    public struct ReplicationReplicateDetailsReplicaStatus: Hashable, Sendable, JSON.Coded {
-        public var state: Weaviate.ReplicationReplicateDetailsReplicaStatus.State?
-        @Named("whenStartedUnixMs")
-        public var whenStartedUnixMs: Int64?
-        public var errors: [Weaviate.ReplicationReplicateDetailsReplicaStatusError]?
+    public struct SearchTargetCombination: Hashable, Sendable, JSON.Coded {
+        public var method: Weaviate.SearchTargetCombination.Method?
+        public var weights: [String: Double]?
 
-        public init(state: Weaviate.ReplicationReplicateDetailsReplicaStatus.State? = nil, whenStartedUnixMs: Int64? = nil, errors: [Weaviate.ReplicationReplicateDetailsReplicaStatusError]? = nil) {
-            self.state = state
-            self.whenStartedUnixMs = whenStartedUnixMs
-            self.errors = errors
+        public init(method: Weaviate.SearchTargetCombination.Method? = nil, weights: [String: Double]? = nil) {
+            self.method = method
+            self.weights = weights
         }
     }
 }
 
-extension Weaviate.ReplicationReplicateDetailsReplicaStatus.State {
+extension Weaviate.SearchTargetCombination.Method {
     public init(rawValue: String) {
         self =
             switch rawValue {
-            case "REGISTERED": .registered
-            case "HYDRATING": .hydrating
-            case "FINALIZING": .finalizing
-            case "INTEGRATING": .integrating
-            case "DEHYDRATING": .dehydrating
-            case "READY": .ready
-            case "CANCELLED": .cancelled
+            case "sum": .sum
+            case "average": .average
+            case "minimum": .minimum
+            case "manualWeights": .manualWeights
+            case "relativeScore": .relativeScore
             default: .other(rawValue)
             }
     }
@@ -37,27 +31,23 @@ extension Weaviate.ReplicationReplicateDetailsReplicaStatus.State {
 
     public var description: String {
         switch self {
-        case .registered: "REGISTERED"
-        case .hydrating: "HYDRATING"
-        case .finalizing: "FINALIZING"
-        case .integrating: "INTEGRATING"
-        case .dehydrating: "DEHYDRATING"
-        case .ready: "READY"
-        case .cancelled: "CANCELLED"
+        case .sum: "sum"
+        case .average: "average"
+        case .minimum: "minimum"
+        case .manualWeights: "manualWeights"
+        case .relativeScore: "relativeScore"
         case .other(let value): value
         }
     }
 }
 
-extension Weaviate.ReplicationReplicateDetailsReplicaStatus {
-    public enum State: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
-        case registered
-        case hydrating
-        case finalizing
-        case integrating
-        case dehydrating
-        case ready
-        case cancelled
+extension Weaviate.SearchTargetCombination {
+    public enum Method: Hashable, Sendable, JSON.Coded, RawRepresentable, CustomStringConvertible {
+        case sum
+        case average
+        case minimum
+        case manualWeights
+        case relativeScore
         case other(String)
     }
 }

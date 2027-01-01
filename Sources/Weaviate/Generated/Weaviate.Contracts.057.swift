@@ -63,6 +63,7 @@ extension WeaviateContracts.API.Classifications.Request {
         public var error: String?
         public var filters: WeaviateContracts.API.Classifications.Request.Create.Filters?
 
+        @inline(never)
         public init(
             id: Coder::Coder.Text<IETF.RFC.`9562`.UUID>? = nil,
             class: String? = nil,
@@ -131,6 +132,7 @@ extension WeaviateContracts.API.Classifications.Request.Create {
         @Named("targetWhere")
         public var targetWhere: Weaviate.WhereFilter?
 
+        @inline(never)
         public init(sourceWhere: Weaviate.WhereFilter? = nil, trainingSetWhere: Weaviate.WhereFilter? = nil, targetWhere: Weaviate.WhereFilter? = nil) {
             self.sourceWhere = sourceWhere
             self.trainingSetWhere = trainingSetWhere

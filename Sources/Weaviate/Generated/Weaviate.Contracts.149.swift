@@ -32,6 +32,8 @@ extension Weaviate.Path.Search.Item {
         numberOfGroups: Int64? = nil,
         objectsPerGroup: Int64? = nil,
         rerank: Weaviate.SearchRerank? = nil,
+        vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+        targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
         queryProperties: [String]? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.SearchResponse {
         try await self.contract.search.bm25(
@@ -53,6 +55,8 @@ extension Weaviate.Path.Search.Item {
                 numberOfGroups: numberOfGroups,
                 objectsPerGroup: objectsPerGroup,
                 rerank: rerank,
+                vectorIndexParams: vectorIndexParams,
+                targetVectorIndexParams: targetVectorIndexParams,
                 queryProperties: queryProperties
             )
         )
@@ -75,11 +79,15 @@ extension Weaviate.Path.Search.Item {
         numberOfGroups: Int64? = nil,
         objectsPerGroup: Int64? = nil,
         rerank: Weaviate.SearchRerank? = nil,
+        vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+        targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
         alpha: Double? = nil,
         fusionType: WeaviateContracts.API.Search.Request.Hybrid.FusionType? = nil,
         maxVectorDistance: Double? = nil,
         queryProperties: [String]? = nil,
         targetVector: String? = nil,
+        targetVectors: [String]? = nil,
+        targetCombination: Weaviate.SearchTargetCombination? = nil,
         vector: JSON? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.SearchResponse {
         try await self.contract.search.hybrid(
@@ -101,11 +109,15 @@ extension Weaviate.Path.Search.Item {
                 numberOfGroups: numberOfGroups,
                 objectsPerGroup: objectsPerGroup,
                 rerank: rerank,
+                vectorIndexParams: vectorIndexParams,
+                targetVectorIndexParams: targetVectorIndexParams,
                 alpha: alpha,
                 fusionType: fusionType,
                 maxVectorDistance: maxVectorDistance,
                 queryProperties: queryProperties,
                 targetVector: targetVector,
+                targetVectors: targetVectors,
+                targetCombination: targetCombination,
                 vector: vector
             )
         )
@@ -128,9 +140,13 @@ extension Weaviate.Path.Search.Item {
         numberOfGroups: Int64? = nil,
         objectsPerGroup: Int64? = nil,
         rerank: Weaviate.SearchRerank? = nil,
+        vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+        targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
         certainty: Double? = nil,
         distance: Double? = nil,
-        targetVector: String? = nil
+        targetVector: String? = nil,
+        targetVectors: [String]? = nil,
+        targetCombination: Weaviate.SearchTargetCombination? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.SearchResponse {
         try await self.contract.search.nearObject(
             collection: self.collection,
@@ -151,9 +167,13 @@ extension Weaviate.Path.Search.Item {
                 numberOfGroups: numberOfGroups,
                 objectsPerGroup: objectsPerGroup,
                 rerank: rerank,
+                vectorIndexParams: vectorIndexParams,
+                targetVectorIndexParams: targetVectorIndexParams,
                 certainty: certainty,
                 distance: distance,
-                targetVector: targetVector
+                targetVector: targetVector,
+                targetVectors: targetVectors,
+                targetCombination: targetCombination
             )
         )
     }
@@ -175,9 +195,13 @@ extension Weaviate.Path.Search.Item {
         numberOfGroups: Int64? = nil,
         objectsPerGroup: Int64? = nil,
         rerank: Weaviate.SearchRerank? = nil,
+        vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+        targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
         certainty: Double? = nil,
         distance: Double? = nil,
-        targetVector: String? = nil
+        targetVector: String? = nil,
+        targetVectors: [String]? = nil,
+        targetCombination: Weaviate.SearchTargetCombination? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.SearchResponse {
         try await self.contract.search.nearText(
             collection: self.collection,
@@ -198,15 +222,18 @@ extension Weaviate.Path.Search.Item {
                 numberOfGroups: numberOfGroups,
                 objectsPerGroup: objectsPerGroup,
                 rerank: rerank,
+                vectorIndexParams: vectorIndexParams,
+                targetVectorIndexParams: targetVectorIndexParams,
                 certainty: certainty,
                 distance: distance,
-                targetVector: targetVector
+                targetVector: targetVector,
+                targetVectors: targetVectors,
+                targetCombination: targetCombination
             )
         )
     }
 
     public func nearVector(
-        vector: JSON,
         where: Weaviate.WhereFilter? = nil,
         limit: Int64? = nil,
         offset: Int64? = nil,
@@ -222,14 +249,19 @@ extension Weaviate.Path.Search.Item {
         numberOfGroups: Int64? = nil,
         objectsPerGroup: Int64? = nil,
         rerank: Weaviate.SearchRerank? = nil,
+        vectorIndexParams: Weaviate.SearchVectorIndexParams? = nil,
+        targetVectorIndexParams: [String: Weaviate.SearchVectorIndexParams]? = nil,
+        vector: JSON? = nil,
+        vectorPerTarget: [String: JSON]? = nil,
         certainty: Double? = nil,
         distance: Double? = nil,
-        targetVector: String? = nil
+        targetVector: String? = nil,
+        targetVectors: [String]? = nil,
+        targetCombination: Weaviate.SearchTargetCombination? = nil
     ) async throws(Weaviate.Failure) -> Weaviate.SearchResponse {
         try await self.contract.search.nearVector(
             collection: self.collection,
             WeaviateContracts.API.Search.Request.NearVector(
-                vector: vector,
                 where: `where`,
                 limit: limit,
                 offset: offset,
@@ -245,9 +277,15 @@ extension Weaviate.Path.Search.Item {
                 numberOfGroups: numberOfGroups,
                 objectsPerGroup: objectsPerGroup,
                 rerank: rerank,
+                vectorIndexParams: vectorIndexParams,
+                targetVectorIndexParams: targetVectorIndexParams,
+                vector: vector,
+                vectorPerTarget: vectorPerTarget,
                 certainty: certainty,
                 distance: distance,
-                targetVector: targetVector
+                targetVector: targetVector,
+                targetVectors: targetVectors,
+                targetCombination: targetCombination
             )
         )
     }

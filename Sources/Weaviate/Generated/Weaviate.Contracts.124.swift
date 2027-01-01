@@ -17,11 +17,14 @@ extension Weaviate.Path.Schema.Item.Property {
 }
 
 extension Weaviate.Path.Schema.Item.Property.IndexStep {
-    public func upsert(
-        _ query: WeaviateContracts.API.Schema.Properties.Index.Request.UpsertQuery,
-        _ request: WeaviateContracts.API.Schema.Properties.Index.Request.Upsert
-    ) async throws(Weaviate.Failure) -> Weaviate.IndexUpdateResponse {
-        try await self.contract.schema.properties.index.upsert(className: self.className, propertyName: self.propertyName, indexName: self.indexName, query, request).body
+    public func upsert(tenants: Weaviate.Joined<String>? = nil, tokenization: String? = nil, algorithm: String? = nil) async throws(Weaviate.Failure) -> Weaviate.IndexUpdateResponse {
+        try await self.contract.schema.properties.index.upsert(
+            className: self.className,
+            propertyName: self.propertyName,
+            indexName: self.indexName,
+            WeaviateContracts.API.Schema.Properties.Index.Request.UpsertQuery(tenants: tenants),
+            WeaviateContracts.API.Schema.Properties.Index.Request.Upsert(tokenization: tokenization, algorithm: algorithm)
+        ).body
     }
 
     public func delete() async throws(Weaviate.Failure) {
@@ -42,9 +45,16 @@ extension Weaviate.Path.Schema.Item.Property.IndexStep {
     }
 
     public func upsertReply(
-        _ query: WeaviateContracts.API.Schema.Properties.Index.Request.UpsertQuery,
-        _ request: WeaviateContracts.API.Schema.Properties.Index.Request.Upsert
+        tenants: Weaviate.Joined<String>? = nil,
+        tokenization: String? = nil,
+        algorithm: String? = nil
     ) async throws(Weaviate.Failure) -> HTTP.Reply.Message<HTTP.Reply.Nothing, Weaviate.IndexUpdateResponse> {
-        try await self.contract.schema.properties.index.upsert(className: self.className, propertyName: self.propertyName, indexName: self.indexName, query, request)
+        try await self.contract.schema.properties.index.upsert(
+            className: self.className,
+            propertyName: self.propertyName,
+            indexName: self.indexName,
+            WeaviateContracts.API.Schema.Properties.Index.Request.UpsertQuery(tenants: tenants),
+            WeaviateContracts.API.Schema.Properties.Index.Request.Upsert(tokenization: tokenization, algorithm: algorithm)
+        )
     }
 }
