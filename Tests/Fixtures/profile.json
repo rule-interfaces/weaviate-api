@@ -1,4 +1,5 @@
 {
+  "description": "Tests/Fixtures/schema.json",
   "namespace": "Weaviate",
   "module": "Weaviate",
   "operations": {
