@@ -45,21 +45,19 @@ extension `Weaviate.API Tests` {
     func `the description's example of a batch reference is read and written back`() throws {
         let example = #"{"from":"weaviate://localhost/Zoo/a5d09582-4239-4702-81c9-92a6e0122bb4/hasAnimals","to":"weaviate://localhost/97525810-a9a5-4eb0-858a-71449aeb007f"}"#
         let reference = try Weaviate.BatchReference.coder.parse(json: Self.json(example))
-        var written: [UInt8] = []
-        try Weaviate.BatchReference.coder.serialize(reference, into: &written)
+        let written: [Byte] = try Weaviate.BatchReference.coder.serialize(reference)
 
-        #expect(try Self.members(Self.json(Swift::String(decoding: written, as: UTF8.self))) == Self.members(Self.json(example)))
+        #expect(try Self.members(Self.json(Self.text(written))) == Self.members(Self.json(example)))
     }
 
     @Test
     func `the description's example of a where filter is read and written back`() throws {
         let example = #"{"operator":"GreaterThanEqual","path":["inCity","city","name"],"valueInt":2000}"#
         let filter = try Weaviate.WhereFilter.coder.parse(json: Self.json(example))
-        var written: [UInt8] = []
-        try Weaviate.WhereFilter.coder.serialize(filter, into: &written)
+        let written: [Byte] = try Weaviate.WhereFilter.coder.serialize(filter)
 
         #expect(filter.path == ["inCity", "city", "name"])
-        #expect(try Self.members(Self.json(Swift::String(decoding: written, as: UTF8.self))) == Self.members(Self.json(example)))
+        #expect(try Self.members(Self.json(Self.text(written))) == Self.members(Self.json(example)))
     }
 
     @Test

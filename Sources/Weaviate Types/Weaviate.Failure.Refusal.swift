@@ -39,13 +39,13 @@ extension Weaviate.Failure.Refusal: Coding {
             buffer.content = nil
             return
         }
-        var text: [UInt8] = []
+        let text: [Byte]
         do throws(JSON.Error) {
-            try Weaviate.Failure.Explanation.coder.serialize(Weaviate.Failure.Explanation(error: reason.map { [.init(message: $0)] }, code: code), into: &text)
+            text = try Weaviate.Failure.Explanation.coder.serialize(Weaviate.Failure.Explanation(error: reason.map { [.init(message: $0)] }, code: code))
         } catch {
             throw .unprintable
         }
-        buffer.content = text.map(Byte.init(bitPattern:))
+        buffer.content = text
     }
 }
 
