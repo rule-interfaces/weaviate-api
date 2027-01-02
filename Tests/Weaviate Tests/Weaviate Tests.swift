@@ -35,7 +35,7 @@
             #expect(request.target.reference == "http://localhost:8080/v1/schema/Article/tenants")
             #expect(request.headers[.authorization].map(\.text) == ["Bearer key"])
             #expect(request.headers[.contentType].map(\.text) == ["application/json"])
-            #expect(Swift::String(decoding: (request.content ?? []).map(\.bitPattern), as: UTF8.self) == #"["tenantA"]"#)
+            #expect(Swift::String(decoding: request.content ?? [], as: UTF8.self) == #"["tenantA"]"#)
         }
 
         @Test
